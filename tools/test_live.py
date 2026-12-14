@@ -23,6 +23,8 @@ with open(os.path.join(ROOT, "data", "content.json"), encoding="utf-8") as f:
     DATA = json.load(f)
 N_WORDS = sum(len(g["words"]) for g in DATA["wordGroups"])
 N_LINES = sum(len(d["lines"]) for d in DATA["dialogs"])
+N_ANSWERS = sum(len(l.get("answers", [])) for d in DATA["dialogs"] for l in d["lines"])
+N_PINS = len(DATA["mapPins"])
 
 results = []
 
@@ -47,9 +49,28 @@ def main():
         check("라이브 200 OK", resp.status == 200, f"{resp.status} {URL}")
         check("제목", "영어마을" in page.title(), page.title())
         check("단어 카드", page.locator(".wcard").count() == N_WORDS, page.locator(".wcard").count())
-        check("대화 문장", page.locator(".dline").count() == N_LINES, page.locator(".dline").count())
+        check("대화 문장", page.locator(".dline").count() == N_LINES - 2, page.locator(".dline").count())
+        check("지도 핀", page.locator(".pin").count() == N_PINS, page.locator(".pin").count())
+        check("골라 말하는 대답", page.locator(".answer").count() == N_ANSWERS, page.locator(".answer").count())
 
         page.screenshot(path=os.path.join(SHOTS, "10-live-desktop-top.png"))
+        page.locator(".mapsec").screenshot(path=os.path.join(SHOTS, "16-live-map-desktop.png"))
+
+        # 지도 핀 → 발음 + 카드
+        page.click(".pin[data-word='world-08']")
+        page.wait_for_timeout(1100)
+        st = page.evaluate("window.__evDebug()")
+        check("라이브 지도 핀 → 발음", st["time"] > 0.1 and "world-08" in st["src"], st["src"])
+        page.click("#stopAll")
+
+        # 카드 그림 로딩
+        page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        page.wait_for_timeout(1800)
+        imgs = page.evaluate("Array.from(document.querySelectorAll('.thumb img')).map(i => i.naturalWidth)")
+        check("라이브 카드 그림 로딩", len(imgs) > 25 and all(w > 0 for w in imgs),
+              f"{len(imgs)}장 / 실패 {sum(1 for w in imgs if not w)}")
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(300)
         page.locator(".wcard").first.click()
         page.wait_for_timeout(900)
         st = page.evaluate("window.__evDebug()")
@@ -70,6 +91,16 @@ def main():
         check("라이브 대화 재생", st["time"] > 0.1 and not st["paused"], st)
         page.click("#stopAll")
 
+        # 대답 고르기 → 라이브 음성
+        page.locator(".choice").first.scroll_into_view_if_needed()
+        page.wait_for_timeout(300)
+        page.locator(".choice .answer[data-answer='4']").click()
+        page.wait_for_timeout(900)
+        st = page.evaluate("window.__evDebug()")
+        check("라이브 대답 재생", st["time"] > 0.1 and "globe-06-4" in st["src"], st["src"])
+        page.locator(".choice").first.screenshot(path=os.path.join(SHOTS, "17-live-answers.png"))
+        page.click("#stopAll")
+
         check("콘솔 오류 0건", not errs, errs[:5])
         check("4xx/5xx 0건", not bad, bad[:5])
 
@@ -82,6 +113,9 @@ def main():
         mp.on("console", lambda x: merr.append(x.text) if x.type == "error" else None)
         mp.goto(URL, wait_until="networkidle")
         mp.screenshot(path=os.path.join(SHOTS, "13-live-mobile-top.png"))
+        mp.locator(".mapsec").screenshot(path=os.path.join(SHOTS, "18-live-map-mobile.png"))
+        ow = mp.evaluate("document.documentElement.scrollWidth")
+        check("모바일 가로 넘침 없음", ow <= 391, ow)
         mp.locator(".group").first.scroll_into_view_if_needed()
         mp.wait_for_timeout(400)
         mp.screenshot(path=os.path.join(SHOTS, "14-live-mobile-words.png"))

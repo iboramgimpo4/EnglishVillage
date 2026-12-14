@@ -79,6 +79,16 @@ def main():
                   str(page.locator(".map-legend .lg").count()))
             paths = page.evaluate("document.querySelectorAll('.mapsvg .cont').length")
             check("대륙 7개 그려짐", paths == 7, str(paths))
+            # 핀에 마우스를 올리면 지도에서 그 대륙·대양이 켜짐
+            page.hover(".pin[data-word='world-01']")
+            page.wait_for_timeout(250)
+            check("대륙 핀 → 지도 강조", page.evaluate(
+                "document.querySelector('.cont[data-c=\"Asia\"]').classList.contains('hot')"))
+            page.hover(".pin[data-word='world-09']")
+            page.wait_for_timeout(250)
+            check("대양 핀 → 바다 강조", page.evaluate(
+                "!!document.querySelector('[data-sea=\"Atlantic\"].hot')"))
+            page.mouse.move(5, 5)
             page.locator(".mapsec").screenshot(path=os.path.join(SHOTS, "01-map-desktop.png"))
 
             # 지도 핀 → 발음 + 카드로 이동

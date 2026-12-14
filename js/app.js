@@ -482,8 +482,10 @@
     GEO.continents.forEach(function (x) { if (x.id === name) c = x; });
     if (c) return host.querySelector('.cont[data-c="' + c.id + '"]');
     var g = null;
+    var short = name.replace(/\s*ocean$/i, "");
     host.querySelectorAll("[data-sea]").forEach(function (x) {
-      if (x.getAttribute("data-sea") === name) g = x;
+      var k = x.getAttribute("data-sea");
+      if (k === name || k === short) g = x;
     });
     return g;
   }
