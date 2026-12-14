@@ -1,0 +1,4 @@
+assets/_gen/
+*.part
+.DS_Store
+screenshots/

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4fa8e8">
+<title>찾아오는 영어마을 사전 연습 · 5대양 6대륙 &amp; 세계 문화 엑스포</title>
+<meta name="description" content="찾아오는 영어마을 수업 전에 원어민 선생님과 나눌 단어와 대화를 듣고 따라 말하는 연습 페이지">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">찾아오는 영어마을 · 수업 전 연습</p>
+      <h1>5대양 6대륙<span class="amp"> &amp; </span>세계 문화 엑스포</h1>
+      <p class="lead">듣고, 따라 말해 보세요. 수업 전 10분이면 충분해요.</p>
+      <p class="hero-tip">선생님 질문에 내 대답을 미리 연습해 두면 수업이 훨씬 쉬워져요.</p>
+      <div class="hero-chips">
+        <span class="chip">🔊 원어민 음성</span>
+        <span class="chip">🐢 0.85배 천천히</span>
+        <span class="chip">💬 해석 켜고 끄기</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="assets/img/hero.jpg" alt="세계 여러 나라 친구들이 지도를 들고 엑스포 부스 앞에 모여 있는 그림" width="1200" height="800">
+    </div>
+  </div>
+</header>
+
+<div class="controls" id="controls">
+  <div class="controls-inner">
+    <div class="ctrl" role="group" aria-label="재생 속도">
+      <span class="ctrl-label">속도</span>
+      <div class="seg" id="speedSeg">
+        <button type="button" data-speed="0.85" class="on">🐢 0.85×</button>
+        <button type="button" data-speed="1">▶ 1.0×</button>
+      </div>
+    </div>
+    <div class="ctrl" role="group" aria-label="반복 횟수">
+      <span class="ctrl-label">반복</span>
+      <div class="seg" id="repeatSeg">
+        <button type="button" data-repeat="1" class="on">1회</button>
+        <button type="button" data-repeat="2">2회</button>
+      </div>
+    </div>
+    <div class="ctrl" role="group" aria-label="한국어 해석">
+      <span class="ctrl-label">해석</span>
+      <div class="seg" id="koSeg">
+        <button type="button" data-ko="show" class="on">보이기</button>
+        <button type="button" data-ko="hide">숨기기</button>
+      </div>
+    </div>
+    <button type="button" class="stop-all" id="stopAll" hidden>⏹ 멈추기</button>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="연습 종류">
+  <button type="button" class="tab on" data-tab="words" aria-selected="true">
+    <span class="tab-ico">📚</span><span>단어 연습</span><span class="tab-count" id="wordCount"></span>
+  </button>
+  <button type="button" class="tab" data-tab="dialogs" aria-selected="false">
+    <span class="tab-ico">💬</span><span>상황별 대화</span><span class="tab-count" id="dialogCount"></span>
+  </button>
+</nav>
+
+<main>
+  <section id="panel-words" class="panel on" aria-labelledby="wordsTitle">
+    <h2 class="sr-only" id="wordsTitle">단어 연습</h2>
+
+    <div class="howto">
+      <p><strong>이렇게 연습해요</strong> 카드를 누르면 단어가, <em>문장 듣기</em>를 누르면 예문이 들려요.
+        들은 뒤 바로 따라 말해 보세요. 🐢 버튼으로 천천히 들을 수도 있어요.</p>
+    </div>
+
+    <div id="wordGroups"></div>
+  </section>
+
+  <section id="panel-dialogs" class="panel" aria-labelledby="dialogsTitle">
+    <h2 class="sr-only" id="dialogsTitle">상황별 대화</h2>
+
+    <div class="howto">
+      <p><strong>이렇게 연습해요</strong> 선생님 말(👩‍🏫)을 듣고, <em>나</em>의 대답(🙋)을 소리 내어 말해 보세요.
+        <em>대화 전체 듣기</em>를 누르면 두 사람의 대화가 이어서 들려요.</p>
+    </div>
+
+    <div id="dialogs"></div>
+  </section>
+</main>
+
+<footer>
+  <p>찾아오는 영어마을 수업 전 연습용 · <span id="footStat"></span></p>
+  <p class="foot-note">막히면 🐢 0.85× 로 천천히 듣고, 해석을 켜서 뜻을 확인해 보세요.</p>
+</footer>
+
+<script src="data/content.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
