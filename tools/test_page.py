@@ -3,8 +3,10 @@
 
 로컬 서버로 띄워 데스크톱·모바일 화면에서
   - 콘솔 오류 0건, 404 요청 0건
-  - 단어 카드 수 / 대화 문장 수
+  - 단어 카드 수 / 카드 그림 수 / 대화 문장 수 / 골라 말하는 대답 수
+  - 세계 지도 핀 → 발음 재생 + 해당 카드로 이동
   - 단어·예문·대화 재생(실제 currentTime 증가), 배속 변경 반영
+  - 대답 고르기: 고른 대답이 '대화 전체 듣기'에 반영되는지
   - 1회/2회 반복, 해석 숨기기, 탭 전환, 전체 듣기/멈추기
 를 확인하고 스크린샷을 남긴다.
 
@@ -30,6 +32,9 @@ with open(os.path.join(ROOT, "data", "content.json"), encoding="utf-8") as f:
     DATA = json.load(f)
 N_WORDS = sum(len(g["words"]) for g in DATA["wordGroups"])
 N_LINES = sum(len(d["lines"]) for d in DATA["dialogs"])
+N_ANSWERS = sum(len(ln.get("answers", [])) for d in DATA["dialogs"] for ln in d["lines"])
+N_PINS = len(DATA["mapPins"])
+N_IMGS = sum(1 for g in DATA["wordGroups"] for w in g["words"] if w["thumb"].startswith("img:"))
 
 results = []
 
@@ -59,23 +64,52 @@ def main():
 
             check("단어 카드 수", page.locator(".wcard").count() == N_WORDS,
                   f"{page.locator('.wcard').count()} / {N_WORDS}")
-            check("대화 문장 수", page.locator(".dline").count() == N_LINES,
-                  f"{page.locator('.dline').count()} / {N_LINES}")
-            check("그룹 3개", page.locator(".group").count() == 3)
+            check("단어 묶음 5개", page.locator(".group").count() == 5,
+                  str(page.locator(".group").count()))
+            check("대화 문장 수", page.locator(".dline").count() == N_LINES - 2,
+                  f"{page.locator('.dline').count()} / {N_LINES - 2} (대답 고르기 2줄 제외)")
             check("대화 4상황", page.locator(".dialog").count() == 4)
+            check("골라 말하는 대답 수", page.locator(".answer").count() == N_ANSWERS,
+                  f"{page.locator('.answer').count()} / {N_ANSWERS}")
 
-            # 그림 로딩(아래쪽 그림은 lazy 로딩이라 끝까지 내려서 확인)
+            # ── 세계 지도 ──
+            check("지도 핀 수", page.locator(".pin").count() == N_PINS,
+                  f"{page.locator('.pin').count()} / {N_PINS}")
+            check("지도 이름표(범례) 있음", page.locator(".map-legend .lg").count() >= 12,
+                  str(page.locator(".map-legend .lg").count()))
+            paths = page.evaluate("document.querySelectorAll('.mapsvg .cont').length")
+            check("대륙 7개 그려짐", paths == 7, str(paths))
+            page.locator(".mapsec").screenshot(path=os.path.join(SHOTS, "01-map-desktop.png"))
+
+            # 지도 핀 → 발음 + 카드로 이동
+            page.click(".pin[data-word='world-01']")
+            page.wait_for_timeout(1100)
+            st = page.evaluate("window.__evDebug()")
+            check("핀 누르면 발음 재생", st["time"] > 0.1 and "world-01" in st["src"], str(st["src"]))
+            check("핀 누르면 카드 강조", page.locator(".wcard.hit").count() >= 1)
+            inview = page.evaluate(
+                "(() => { const r = document.querySelector('.wcard[data-word=\"world-01\"]')"
+                ".getBoundingClientRect(); return r.top > -40 && r.bottom < innerHeight + 40; })()")
+            check("핀 누르면 카드가 화면에 보임", inview, str(inview))
+            page.click("#stopAll")
+
+            # ── 그림 카드 ──
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            page.wait_for_timeout(900)
-            imgs = page.evaluate("Array.from(document.images).map(i => [i.src.split('/').pop(), i.naturalWidth])")
+            page.wait_for_timeout(1600)
+            thumbs = page.evaluate(
+                "Array.from(document.querySelectorAll('.thumb img')).map(i => i.naturalWidth)")
+            check("카드 사진 로딩", len(thumbs) >= N_IMGS and all(w > 0 for w in thumbs),
+                  f"{len(thumbs)}장 / 실패 {sum(1 for w in thumbs if not w)}")
+            svg_thumbs = page.evaluate("document.querySelectorAll('.thumb--map svg, .thumb--icon svg').length")
+            check("지도·아이콘 그림 카드", svg_thumbs >= 30, str(svg_thumbs))
             page.evaluate("window.scrollTo(0, 0)")
-            page.wait_for_timeout(300)
-            check("삽화 로딩(히어로·단어)", all(w > 0 for _, w in imgs[:7]) and len(imgs) >= 7, str(imgs[:7]))
+            page.wait_for_timeout(400)
 
-            page.screenshot(path=os.path.join(SHOTS, "01-desktop-top.png"))
             page.locator(".tabs").scroll_into_view_if_needed()
             page.wait_for_timeout(350)
-            page.screenshot(path=os.path.join(SHOTS, "02-desktop-words.png"))
+            page.locator("#g-world").screenshot(path=os.path.join(SHOTS, "02-words-continents.png"))
+            page.locator("#g-landmark").screenshot(path=os.path.join(SHOTS, "03-words-landmarks.png"))
+            page.screenshot(path=os.path.join(SHOTS, "04-desktop-words.png"))
 
             # 단어 재생
             page.locator(".wcard").first.click()
@@ -97,10 +131,10 @@ def main():
             page.wait_for_timeout(200)
             hidden = page.evaluate("getComputedStyle(document.querySelector('.w-ko')).display")
             check("해석 숨기기", hidden == "none", hidden)
-            page.screenshot(path=os.path.join(SHOTS, "03-desktop-hide-ko.png"))
+            page.screenshot(path=os.path.join(SHOTS, "05-desktop-hide-ko.png"))
             page.click("#koSeg button[data-ko='show']")
 
-            # 2회 반복: 한 번 재생이 끝나면 자동으로 다시 시작
+            # 2회 반복
             page.click("#repeatSeg button[data-repeat='2']")
             page.locator(".wcard").nth(1).click()
             page.wait_for_timeout(600)
@@ -114,37 +148,38 @@ def main():
             page.wait_for_timeout(200)
             check("멈추기", page.evaluate("window.__evDebug()")["paused"] is True)
 
-            # 문장 듣기 버튼
+            # 문장 듣기
             page.locator(".wcard .ex-btn").first.click()
             page.wait_for_timeout(700)
             st = page.evaluate("window.__evDebug()")
             check("예문 재생", st["time"] > 0.1 and not st["paused"], str(st))
             page.click("#stopAll")
 
-            # 그룹 전체 듣기
-            page.locator("[data-playall='w-globe']").first.click()
+            # 묶음 전체 듣기
+            page.locator("[data-playall='w-world']").first.click()
             page.wait_for_timeout(700)
-            label = page.locator("[data-playall='w-globe']").first.inner_text()
+            label = page.locator("[data-playall='w-world']").first.inner_text()
             check("전체 듣기 시작", "멈추기" in label, label)
             page.wait_for_timeout(1200)
-            check("전체 듣기 진행 표시", "/" in page.locator("[data-playall='w-globe']").first.inner_text(),
-                  page.locator("[data-playall='w-globe']").first.inner_text())
-            page.locator("[data-playall='w-globe']").first.click()
+            check("전체 듣기 진행 표시", "/" in page.locator("[data-playall='w-world']").first.inner_text(),
+                  page.locator("[data-playall='w-world']").first.inner_text())
+            page.locator("[data-playall='w-world']").first.click()
             page.wait_for_timeout(250)
-            check("전체 듣기 멈춤", "전체" in page.locator("[data-playall='w-globe']").first.inner_text())
+            check("전체 듣기 멈춤", "전체" in page.locator("[data-playall='w-world']").first.inner_text())
 
-            # 대화 탭
+            # ── 대화 탭 ──
             page.click(".tab[data-tab='dialogs']")
             page.wait_for_timeout(500)
             check("대화 탭 표시", page.locator("#panel-dialogs").is_visible()
                   and not page.locator("#panel-words").is_visible())
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            page.wait_for_timeout(900)
-            dimgs = page.evaluate("Array.from(document.images).map(i => [i.src.split('/').pop(), i.naturalWidth])")
-            check("삽화 5장 모두 로딩", all(w > 0 for _, w in dimgs), str(dimgs))
-            page.locator("#panel-dialogs").scroll_into_view_if_needed()
+            page.wait_for_timeout(1200)
+            dimgs = page.evaluate("Array.from(document.querySelectorAll('.dialog-head img'))"
+                                  ".map(i => i.naturalWidth)")
+            check("대화 삽화 4장 로딩", len(dimgs) == 4 and all(w > 0 for w in dimgs), str(dimgs))
+            page.locator("#d-globe").scroll_into_view_if_needed()
             page.wait_for_timeout(300)
-            page.screenshot(path=os.path.join(SHOTS, "04-desktop-dialogs.png"))
+            page.locator("#d-globe").screenshot(path=os.path.join(SHOTS, "06-dialog-globe.png"))
 
             page.locator(".dline").first.click()
             page.wait_for_timeout(800)
@@ -153,13 +188,46 @@ def main():
             page.click("#stopAll")
             page.wait_for_timeout(200)
 
-            page.locator("[data-playall='d-money']").click()
+            # 대답 고르기: 기본 1번
+            first_on = page.evaluate(
+                "document.querySelector('.choice').querySelector('.answer.on').dataset.answer")
+            check("대답 기본 선택 1번", first_on == "1", str(first_on))
+
+            # 3번(남아메리카) 고르고 발음 재생
+            box = page.locator(".choice").first
+            box.locator(".answer[data-answer='3']").click()
             page.wait_for_timeout(900)
-            check("대화 전체 듣기", "멈추기" in page.locator("[data-playall='d-money']").inner_text())
+            st = page.evaluate("window.__evDebug()")
+            check("고른 대답 발음 재생", st["time"] > 0.1 and "globe-06-3" in st["src"], str(st["src"]))
+            check("고른 대답 표시", box.locator(".answer.on").get_attribute("data-answer") == "3")
+            page.locator(".choice").first.screenshot(path=os.path.join(SHOTS, "07-answers.png"))
             page.click("#stopAll")
 
+            # 대화 전체 듣기 → 6번 줄에서 고른 3번 대답이 재생되는지
+            page.locator("[data-playall='d-globe']").click()
+            played = []
+            for _ in range(80):
+                page.wait_for_timeout(400)
+                src = page.evaluate("window.__evDebug()")["src"]
+                name = src.rsplit("/", 1)[-1].split("?")[0]
+                if name and name not in played:
+                    played.append(name)
+                if any(n.startswith("globe-06") for n in played):
+                    break
+            page.click("#stopAll")
+            got = [n for n in played if n.startswith("globe-06")]
+            check("전체 듣기에 고른 대답 반영", got[:1] == ["globe-06-3.mp3"], str(played))
+
+            # 대답 모두 듣기
+            page.locator("[data-playall='a-globe-6']").click()
+            page.wait_for_timeout(900)
+            label = page.locator("[data-playall='a-globe-6']").inner_text()
+            check("대답 모두 듣기 시작", "멈추기" in label, label)
+            page.click("#stopAll")
+            page.wait_for_timeout(200)
+
             # 콘솔 오류 / 404
-            page.wait_for_timeout(500)
+            page.wait_for_timeout(400)
             check("콘솔 오류 0건", len(errors) == 0, str(errors[:5]))
             check("HTTP 4xx/5xx 0건", len(bad) == 0, str(bad[:5]))
 
@@ -173,22 +241,36 @@ def main():
             mp.on("console", lambda x: merr.append(x.text) if x.type == "error" else None)
             mp.on("pageerror", lambda e: merr.append("pageerror: " + str(e)))
             mp.goto(BASE + "/index.html", wait_until="networkidle")
-            mp.screenshot(path=os.path.join(SHOTS, "05-mobile-top.png"))
-            mp.locator(".group").first.scroll_into_view_if_needed()
-            mp.wait_for_timeout(300)
-            mp.screenshot(path=os.path.join(SHOTS, "06-mobile-words.png"))
+            mp.screenshot(path=os.path.join(SHOTS, "08-mobile-top.png"))
+            mp.locator(".mapsec").screenshot(path=os.path.join(SHOTS, "09-mobile-map.png"))
+            ow = mp.evaluate("document.documentElement.scrollWidth")
+            check("모바일 가로 넘침 없음(지도)", ow <= 391, f"scrollWidth={ow}")
+
+            mp.locator(".pin[data-word='world-08']").first.tap()
+            mp.wait_for_timeout(1000)
+            st = mp.evaluate("window.__evDebug()")
+            check("모바일 핀 → 발음", st["time"] > 0.1 and "world-08" in st["src"], str(st["src"]))
+            mp.click("#stopAll")
+
+            mp.locator(".group").nth(1).scroll_into_view_if_needed()
+            mp.wait_for_timeout(400)
+            mp.screenshot(path=os.path.join(SHOTS, "10-mobile-words.png"))
             mp.locator(".wcard").first.tap()
             mp.wait_for_timeout(800)
             st = mp.evaluate("window.__evDebug()")
             check("모바일 단어 재생", st["time"] > 0.1 and not st["paused"], str(st))
+
             mp.locator(".tab[data-tab='dialogs']").tap()
             mp.wait_for_timeout(600)
-            mp.locator(".dialog").first.scroll_into_view_if_needed()
-            mp.wait_for_timeout(300)
-            mp.screenshot(path=os.path.join(SHOTS, "07-mobile-dialogs.png"))
-            # 가로 넘침 없음
+            mp.locator(".choice").first.scroll_into_view_if_needed()
+            mp.wait_for_timeout(400)
+            mp.screenshot(path=os.path.join(SHOTS, "11-mobile-answers.png"))
+            mp.locator(".choice .answer[data-answer='5']").tap()
+            mp.wait_for_timeout(900)
+            st = mp.evaluate("window.__evDebug()")
+            check("모바일 대답 재생", st["time"] > 0.1 and "globe-06-5" in st["src"], str(st["src"]))
             ow = mp.evaluate("document.documentElement.scrollWidth")
-            check("모바일 가로 넘침 없음", ow <= 391, f"scrollWidth={ow}")
+            check("모바일 가로 넘침 없음(전체)", ow <= 391, f"scrollWidth={ow}")
             check("모바일 콘솔 오류 0건", len(merr) == 0, str(merr[:5]))
             m.close()
             browser.close()

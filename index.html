@@ -19,9 +19,10 @@
       <p class="lead">듣고, 따라 말해 보세요. 수업 전 10분이면 충분해요.</p>
       <p class="hero-tip">선생님 질문에 내 대답을 미리 연습해 두면 수업이 훨씬 쉬워져요.</p>
       <div class="hero-chips">
+        <span class="chip">🗺️ 지도에서 위치 찾기</span>
+        <span class="chip">🖼️ 그림으로 익히는 단어</span>
         <span class="chip">🔊 원어민 음성</span>
         <span class="chip">🐢 0.85배 천천히</span>
-        <span class="chip">💬 해석 켜고 끄기</span>
       </div>
     </div>
     <div class="hero-art">
@@ -57,6 +58,19 @@
   </div>
 </div>
 
+<section class="mapsec" aria-labelledby="mapTitle">
+  <div class="mapsec-inner">
+    <div class="mapsec-head">
+      <h2 id="mapTitle">🗺️ 세계 지도에서 찾아보기</h2>
+      <p>대륙·대양 이름을 누르면 발음이 들리고, 아래 그 단어 카드로 내려가요.</p>
+    </div>
+    <div class="map-frame" id="worldMap">
+      <noscript><p>지도를 보려면 자바스크립트를 켜 주세요.</p></noscript>
+    </div>
+    <div class="map-legend" id="mapLegend" aria-label="대륙과 대양 목록"></div>
+  </div>
+</section>
+
 <nav class="tabs" aria-label="연습 종류">
   <button type="button" class="tab on" data-tab="words" aria-selected="true">
     <span class="tab-ico">📚</span><span>단어 연습</span><span class="tab-count" id="wordCount"></span>
@@ -72,7 +86,7 @@
 
     <div class="howto">
       <p><strong>이렇게 연습해요</strong> 카드를 누르면 단어가, <em>문장 듣기</em>를 누르면 예문이 들려요.
-        들은 뒤 바로 따라 말해 보세요. 🐢 버튼으로 천천히 들을 수도 있어요.</p>
+        그림을 먼저 보고 무슨 단어인지 맞혀 봐도 좋아요.</p>
     </div>
 
     <div id="wordGroups"></div>
@@ -83,7 +97,7 @@
 
     <div class="howto">
       <p><strong>이렇게 연습해요</strong> 선생님 말(👩‍🏫)을 듣고, <em>나</em>의 대답(🙋)을 소리 내어 말해 보세요.
-        <em>대화 전체 듣기</em>를 누르면 두 사람의 대화가 이어서 들려요.</p>
+        <em>대답 고르기</em>에서는 내가 좋아하는 대답을 골라 연습할 수 있어요.</p>
     </div>
 
     <div id="dialogs"></div>
@@ -96,6 +110,7 @@
 </footer>
 
 <script src="data/content.js"></script>
+<script src="data/geo.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

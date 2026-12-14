@@ -2,3 +2,4 @@ assets/_gen/
 *.part
 .DS_Store
 screenshots/
+tools/ne_110m_countries.geojson

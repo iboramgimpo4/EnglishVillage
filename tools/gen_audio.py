@@ -7,6 +7,7 @@ data/content.json 이 원본이다. 문장이 바뀌면 다시 돌리면 바뀐 
   단어 예문        assets/audio/words/<id>_ex.mp3    en-US-JennyNeural
   대화 선생님      assets/audio/dialogs/<id>.mp3     en-US-AndrewNeural
   대화 나          assets/audio/dialogs/<id>.mp3     en-US-AriaNeural
+  골라 말하는 대답  assets/audio/answers/<id>.mp3     en-US-AriaNeural(나)
 
 사용:
   python3 tools/gen_audio.py            # 없는 파일 + 문장이 바뀐 파일만
@@ -84,6 +85,8 @@ async def main_async(args):
             voice = v["teacher"] if ln["who"] == "teacher" else v["me"]
             rate = v["rateTeacher"] if ln["who"] == "teacher" else v["rateMe"]
             add(f"{d['id']}-{ln['no']:02d}", ln["en"], ln["audio"], voice, rate)
+            for a in ln.get("answers", []):
+                add(f"{d['id']}-{ln['no']:02d}-{a['no']}", a["en"], a["audio"], v["me"], v["rateMe"])
 
     if not jobs:
         print("모든 음원이 최신입니다.")
