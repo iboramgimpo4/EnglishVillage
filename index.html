@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4fa8e8">
-<title>찾아오는 영어마을 사전 연습 · 5대양 6대륙 &amp; 세계 문화 엑스포</title>
-<meta name="description" content="찾아오는 영어마을 수업 전에 원어민 선생님과 나눌 단어와 대화를 듣고 따라 말하는 연습 페이지">
+<title>찾아오는 영어마을 사전 연습 · AROUND THE GLOBE 2027</title>
+<meta name="description" content="찾아오는 영어마을 AROUND THE GLOBE 2027 사전학습자료 9쪽 — 세계 화폐와 환전, 5대양 6대륙 지도와 위치 말하기, 나라·수도·언어, 세계의 문화를 듣고 따라 말하는 연습 페이지">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -14,13 +14,16 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow">찾아오는 영어마을 · 수업 전 연습</p>
+      <p class="eyebrow">찾아오는 영어마을 · AROUND THE GLOBE 2027 사전학습자료</p>
       <h1>5대양 6대륙<span class="amp"> &amp; </span>세계 문화 엑스포</h1>
-      <p class="lead">듣고, 따라 말해 보세요. 수업 전 10분이면 충분해요.</p>
-      <p class="hero-tip">선생님 질문에 내 대답을 미리 연습해 두면 수업이 훨씬 쉬워져요.</p>
+      <p class="lead">세계 화폐와 환전, 지도와 위치, 나라와 문화까지 — 듣고, 따라 말해 보세요.</p>
+      <p class="hero-tip">수업 전 10분이면 충분해요. 선생님 질문에 내 대답을 미리 연습해 두면 수업이 훨씬 쉬워져요.</p>
       <div class="hero-chips">
-        <span class="chip">🗺️ 지도에서 위치 찾기</span>
-        <span class="chip">🖼️ 그림으로 익히는 단어</span>
+        <span class="chip">💵 지폐와 동전</span>
+        <span class="chip">💱 화폐와 환전</span>
+        <span class="chip">🗺️ 지도와 위치</span>
+        <span class="chip">🌍 나라·수도·언어</span>
+        <span class="chip">🎭 세계 문화 12개국</span>
         <span class="chip">🔊 원어민 음성</span>
         <span class="chip">🐢 0.85배 천천히</span>
       </div>
@@ -78,6 +81,9 @@
   <button type="button" class="tab" data-tab="dialogs" aria-selected="false">
     <span class="tab-ico">💬</span><span>상황별 대화</span><span class="tab-count" id="dialogCount"></span>
   </button>
+  <button type="button" class="tab" data-tab="extra" aria-selected="false">
+    <span class="tab-ico">🌍</span><span>나라와 문화</span><span class="tab-count" id="extraCount"></span>
+  </button>
 </nav>
 
 <main>
@@ -86,9 +92,10 @@
 
     <div class="howto">
       <p><strong>이렇게 연습해요</strong> 카드를 누르면 단어가, <em>문장 듣기</em>를 누르면 예문이 들려요.
-        그림을 먼저 보고 무슨 단어인지 맞혀 봐도 좋아요.</p>
+        지폐와 동전, 화폐 이름은 누르면 영어로 읽어 줘요. 그림을 먼저 보고 무슨 단어인지 맞혀 봐도 좋아요.</p>
     </div>
 
+    <div id="billsBlock"></div>
     <div id="wordGroups"></div>
   </section>
 
@@ -96,11 +103,23 @@
     <h2 class="sr-only" id="dialogsTitle">상황별 대화</h2>
 
     <div class="howto">
-      <p><strong>이렇게 연습해요</strong> 선생님 말(👩‍🏫)을 듣고, <em>나</em>의 대답(🙋)을 소리 내어 말해 보세요.
+      <p><strong>이렇게 연습해요</strong> 상대 말(🗣️)을 듣고, <em>나</em>의 대답(🙋)을 소리 내어 말해 보세요.
         <em>대답 고르기</em>에서는 내가 좋아하는 대답을 골라 연습할 수 있어요.</p>
     </div>
 
     <div id="dialogs"></div>
+  </section>
+
+  <section id="panel-extra" class="panel" aria-labelledby="extraTitle">
+    <h2 class="sr-only" id="extraTitle">나라와 문화</h2>
+
+    <div class="howto">
+      <p><strong>이렇게 연습해요</strong> 나라 카드를 누르면 나라 이름·수도·언어를 들을 수 있어요.
+        문화 카드에서는 명소와 음식(또는 물건) 이름을 누르고, <em>Culture</em>와 <em>Landmark / Food</em> 문장을 따라 말해 보세요.</p>
+    </div>
+
+    <div id="countriesBlock"></div>
+    <div id="culturesBlock"></div>
   </section>
 </main>
 

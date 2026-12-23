@@ -375,6 +375,117 @@ main{max-width:var(--max);margin:0 auto;padding:20px 16px 8px}
 .choice-all:hover{background:#fff;filter:brightness(.99)}
 .choice-all.stop{background:var(--tint);color:#fff;border-color:var(--tint)}
 
+/* ── 2027 자료: 공통 (국기·지폐·나라·문화) ─────────────── */
+.flag{display:inline-flex;width:34px;aspect-ratio:3/2;border-radius:5px;overflow:hidden;border:1px solid rgba(23,64,105,.14);box-shadow:0 1px 3px rgba(23,64,105,.12);flex:none;background:#fff}
+.flag svg{width:100%;height:100%;display:block}
+.flag--sm{width:28px}.flag--md{width:38px}.flag--lg{width:48px;border-radius:7px}
+.thumb-flag{position:absolute;top:8px;left:8px;z-index:2;width:30%;max-width:42px}
+.thumb-flag .flag{width:100%;border-radius:6px}
+.spk{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid #e2eefa;font-size:14px;flex:none;box-shadow:var(--shadow-sm)}
+.bills,.xsec{margin:0 0 34px}
+.bills[data-tint="amber"]{--tint:#d98611;--tint-soft:#fff4e2;--tint-line:#f6dcae}
+.xsec[data-tint="pink"],.culcard[data-tint="pink"]{--tint:#d94f8c;--tint-soft:#fdeaf2;--tint-line:#f8c9dd}
+.xsec[data-tint="green"]{--tint:#12996b;--tint-soft:#e6f8f1;--tint-line:#bde7d7}
+.xsec[data-tint="blue"]{--tint:#2b86d9;--tint-soft:#e8f3fd;--tint-line:#c7e2f8}
+
+/* 1/9 Bills and Coins */
+.bill-groups{display:flex;flex-direction:column;gap:14px}
+.bill-group{background:#fff;border:1.5px solid var(--tint-line);border-radius:var(--r-md);padding:13px 14px;box-shadow:var(--shadow-sm)}
+.bg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.bg-name{display:flex;align-items:center;gap:10px;padding:6px 10px 6px 7px;border-radius:12px;background:var(--tint-soft);border:1.5px solid var(--tint-line);text-align:left;transition:.15s ease}
+.bg-name:hover{border-color:var(--tint);transform:translateY(-1px)}
+.bg-names{display:flex;flex-direction:column;line-height:1.25}
+.bg-names b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.bg-names i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.notes{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.note{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 7px 9px;border-radius:12px;background:#fbfdff;border:1.5px solid #eef4fa;text-align:center;transition:.15s ease}
+.note:hover{border-color:var(--tint-line);transform:translateY(-2px);background:#fff}
+.note-art{height:64px;width:100%;display:flex;align-items:center;justify-content:center}
+.money-svg{width:100%;height:auto;max-height:64px;display:block}
+.money-svg--coin{width:62px;height:62px;max-width:none}
+.note-en{font-size:12.5px;font-weight:800;line-height:1.25;color:var(--ink)}
+.note-ko{font-size:11px;color:var(--muted);font-weight:700}
+.note.playing,.bg-name.playing{border-color:var(--tint);box-shadow:0 0 0 3px color-mix(in srgb,var(--tint) 20%,transparent);background:#fff}
+.bill-facts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.fact,.bill-note{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:10px 13px;border-radius:12px;background:#fff;border:1.5px solid var(--tint-line);box-shadow:var(--shadow-sm);transition:.15s ease}
+.fact:hover,.bill-note:hover{border-color:var(--tint);transform:translateY(-1px)}
+.fact-en{display:flex;flex-direction:column}
+.fact-en b{font-size:15px;font-weight:800}
+.fact-en .ko{font-size:12.5px;color:var(--muted)}
+.bill-note{font-size:12.5px;color:var(--ink-soft);font-weight:700;background:#fbfdff;border-style:dashed}
+.fact.playing,.bill-note.playing{border-color:var(--tint);box-shadow:0 0 0 3px color-mix(in srgb,var(--tint) 20%,transparent)}
+
+/* 6/9 Where Are You From? */
+.country-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:start}
+.ccard{background:#fff;border:1.5px solid var(--tint-line);border-radius:var(--r-md);padding:12px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:9px;transition:.15s ease}
+.ccard:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(23,64,105,.10)}
+.ccard-top{display:flex;flex-direction:column;gap:4px}
+.ccard-name{display:flex;align-items:center;gap:8px;text-align:left;width:100%;padding:0;transition:.14s ease}
+.ccard-names{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.2}
+.ccard-names b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.ccard-names .ko{font-size:12px;font-weight:700;color:var(--tint)}
+.ccard-cont{margin:0;font-size:11.5px;font-weight:800;color:var(--muted);padding-left:2px}
+.ccard-img{border-radius:10px;overflow:hidden;background:var(--tint-soft);border:1px solid rgba(23,64,105,.05)}
+.ccard-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ccard-rows{margin:0;display:flex;flex-direction:column;gap:6px}
+.crow{display:grid;grid-template-columns:66px 1fr;gap:6px;align-items:center;margin:0}
+.crow dt{font-size:10.5px;font-weight:800;color:var(--tint);letter-spacing:.02em;line-height:1.2}
+.crow dt .ko{display:block;font-size:10px;color:var(--muted)}
+.crow dd{margin:0;min-width:0}
+.crow-btn{display:flex;align-items:center;gap:5px;width:100%;text-align:left;padding:6px 8px;border-radius:9px;background:#f8fbff;border:1.5px solid #e9f1f9;font-size:13.5px;transition:.14s ease;flex-wrap:wrap}
+.crow-btn b{font-weight:800}
+.crow-btn .ko{font-size:11.5px;color:var(--muted);font-weight:700}
+.crow-btn .spk{margin-left:auto;width:24px;height:24px;font-size:11px;box-shadow:none}
+.crow-btn:hover{border-color:var(--tint-line);background:#fff}
+.crow-btn.playing,.ccard-name.playing,.ask-line.playing{border-color:var(--tint);box-shadow:0 0 0 3px color-mix(in srgb,var(--tint) 20%,transparent)}
+.ccard-name.playing{border-radius:10px;padding:4px}
+.ask-box{margin-top:16px;background:var(--tint-soft);border:1.5px solid var(--tint-line);border-radius:var(--r-md);padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+.ask-kicker{margin:0 0 2px;font-size:13px;font-weight:800;color:var(--tint)}
+.ask-line{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid #fff;border-radius:12px;padding:9px 11px;box-shadow:var(--shadow-sm);transition:.14s ease}
+.ask-line:hover{border-color:var(--tint-line);transform:translateY(-1px)}
+.ask-line--a{border-color:var(--tint-line)}
+.ask-tag{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tint);color:#fff;font-size:12px;font-weight:800}
+.ask-line--a .ask-tag{background:#fff;color:var(--tint);border:2px solid var(--tint)}
+.ask-txt{display:flex;flex-direction:column;min-width:0}
+.ask-txt b{font-size:15px;font-weight:800}
+.ask-txt .ko{font-size:12.5px;color:var(--muted)}
+.ask-play{align-self:flex-start}
+
+/* 7~9/9 Cultures Around the Globe */
+.culture-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;align-items:start}
+.culcard{background:#fff;border:1.5px solid var(--tint-line);border-radius:var(--r-md);padding:13px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;transition:.15s ease}
+.culcard:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(23,64,105,.10)}
+.cul-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cul-country{display:flex;align-items:center;gap:8px;text-align:left;padding:4px 8px 4px 4px;border-radius:10px;border:1.5px solid transparent;transition:.14s ease}
+.cul-country:hover{background:var(--tint-soft)}
+.cul-cname{display:flex;flex-direction:column;line-height:1.2}
+.cul-cname b{font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.cul-cname .ko{font-size:11.5px;font-weight:700;color:var(--tint)}
+.cul-pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cul-pic{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#f8fbff;border:1.5px solid #eef4fa;text-align:left;transition:.15s ease;padding:0}
+.cul-pic:hover{border-color:var(--tint-line);transform:translateY(-2px)}
+.cul-pic img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.cul-cap{display:flex;align-items:center;gap:5px;padding:7px 8px 8px;flex-wrap:wrap}
+.cul-cap b{font-size:13px;font-weight:800;line-height:1.25}
+.cul-cap .ko{font-size:11px;color:var(--muted);font-weight:700;width:100%}
+.cul-cap .spk{margin-left:auto;width:22px;height:22px;font-size:10px;box-shadow:none}
+.cul-lines{display:flex;flex-direction:column;gap:7px}
+.cul-line{display:grid;grid-template-columns:auto 1fr auto;gap:9px;align-items:center;text-align:left;padding:9px 11px;border-radius:12px;background:#fafcfe;border:1.5px solid #eef4fa;transition:.14s ease}
+.cul-line:hover{border-color:var(--tint-line);background:#f5faff}
+.cul-tag{font-size:10.5px;font-weight:800;color:#fff;background:var(--tint);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.cul-tag--fact{background:#2b86d9;color:#fff}
+.cul-txt{display:flex;flex-direction:column;min-width:0}
+.cul-txt b{font-size:14px;font-weight:800;line-height:1.35}
+.cul-txt .ko{font-size:12px;color:var(--muted)}
+.cul-line .spk{width:26px;height:26px;font-size:12px;box-shadow:none}
+.cul-pic.playing,.cul-line.playing,.cul-country.playing{border-color:var(--tint);box-shadow:0 0 0 3px color-mix(in srgb,var(--tint) 20%,transparent)}
+
+/* 지도 위 Korea 표시, 대화 메모 */
+.korea-mark{position:absolute;z-index:3;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#b53c2b;background:rgba(255,255,255,.9);border:1px solid #f6c9c0;border-radius:999px;padding:1px 6px 1px 3px;line-height:1.2;white-space:nowrap;box-shadow:0 1px 4px rgba(23,64,105,.12)}
+.korea-mark i{width:7px;height:7px;border-radius:50%;background:#e5533d;border:1.5px solid #fff;box-sizing:content-box;display:inline-block}
+.korea-mark:hover{background:#fff;border-color:#e5533d;z-index:4}
+.dialog-note{margin:0;font-size:12px;font-weight:700;color:var(--ink-soft);background:#fff7e8;border:1px solid #f6dcae;border-radius:999px;padding:2px 10px;align-self:flex-start}
+
 /* ── 해석 숨기기 ──────────────────────────────────────── */
 body.hide-ko .ko,
 body.hide-ko .w-ko,
@@ -449,6 +560,22 @@ footer p{margin:0 0 4px}
   .a-emoji{font-size:17px}
   .hero-chips{gap:6px}
   .chip{font-size:12px}
+}
+@media (max-width:900px){
+  .country-grid{grid-template-columns:repeat(2,1fr)}
+  .notes{grid-template-columns:repeat(3,1fr)}
+  .culture-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .notes{grid-template-columns:repeat(2,1fr)}
+  .country-grid{grid-template-columns:1fr}
+  .tab-count{display:none}
+  .tab{font-size:12.5px;padding:10px 4px;gap:4px}
+  .tab .tab-ico{font-size:15px}
+  .korea-mark{font-size:8px;padding:0 4px 0 2px}
+  .korea-mark i{width:5px;height:5px}
+  .crow{grid-template-columns:58px 1fr}
+  .bg-names b{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
